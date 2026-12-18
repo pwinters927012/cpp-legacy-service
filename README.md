@@ -423,7 +423,7 @@ Don't run it on `src/legacy/` or `vendor/`. Those folders have their own setting
 
 ## Get each new release
 
-Each week we post a new release to the course repo, tagged `week1`, `week2` and so on. We build each week's release on its own branch, like `release/week2`, so `main` in the course repo only changes when a release is ready. Don't pull from the `release/` branches. They're unfinished. When a new one comes out, get it into your private repo:
+We post a new release to the course repo for each assignment, tagged `a1`, `a2` and so on. We build each one on its own branch, like `release/a2` for Assignment 2, so `main` in the course repo only changes when a release is ready. Don't pull from the `release/` branches. They're unfinished. When a new one comes out, get it into your private repo:
 
 ```
 git checkout main
