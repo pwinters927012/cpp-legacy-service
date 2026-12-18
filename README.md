@@ -423,7 +423,7 @@ Don't run it on `src/legacy/` or `vendor/`. Those folders have their own setting
 
 ## Get each new release
 
-Each week we post a new release to the course repo, tagged `week1`, `week2` and so on. When a new one comes out, get it into your private repo:
+Each week we post a new release to the course repo, tagged `week1`, `week2` and so on. We build each week's release somewhere else first, so `main` in the course repo only changes when a release is ready. When a new one comes out, get it into your private repo:
 
 ```
 git checkout main

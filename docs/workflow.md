@@ -18,11 +18,13 @@ You have two copies of the repo on GitHub, plus one on your computer:
 
 | Name | Where | What it's for |
 |---|---|---|
-| `upstream` | The course repo, `pwinters927012/cpp-legacy-service` | We post each week's release here. You only pull from it |
+| `upstream` | The course repo, `pwinters927012/cpp-legacy-service` | We post each week's release here, on `main`. You only pull from it |
 | `origin` | Your private repo on GitHub | You push your branches here and open your pull requests here |
 | Your local copy | The folder on your computer | Where you build, run, test and change the code |
 
 Each ticket gets its own branch. Your `main` branch stays a clean copy of the latest release, so you always have a working version to start the next ticket from.
+
+The course repo's `main` works the same way. We build each week's release on its own branch, out of sight, and move it to `main` only when it's ready. So the course repo's `main` only changes on release day.
 
 ## 1. Get the latest release
 
@@ -296,7 +298,7 @@ git push -u origin fix-<ticket-name>
 | `origin` | The name for your private repo on GitHub. You push here |
 | Pull request (PR) | A request on GitHub to merge your branch into `main`. It shows your changes and the CI results, and it's what you turn in |
 | Push | Sending your commits from your computer to GitHub. `git push` sends them to `origin` |
-| Release | The new version of the service we post each week, tagged `week1`, `week2` and so on |
+| Release | The new version of the service we post each week on the course repo's `main`, tagged `week1`, `week2` and so on |
 | Remote | A copy of the repo somewhere else, like GitHub. You have two: `origin` and `upstream` |
 | Replay | Running a scenario with `--replay`: the service sends the scenario's own requests, writes the log, and stops |
 | Repo (repository) | A project folder plus its whole history of commits |
