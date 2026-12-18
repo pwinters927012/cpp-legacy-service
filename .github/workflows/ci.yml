@@ -1,17 +1,31 @@
 name: CI
 
+# Runs once per push. A pull request shows the checks from the push to its
+# branch, so we don't also run on pull_request. That would run CI twice.
 on:
   push:
-  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'incidents/**'
+  workflow_dispatch:
+
+# A new push to the same branch cancels the run still going for the old one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     name: Build and test (${{ matrix.os }})
+    # Your private repo runs Linux only, which uses the fewest of your free
+    # GitHub Actions minutes. The course repo also checks macOS and Windows.
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON(github.repository == 'pwinters927012/cpp-legacy-service' && '["ubuntu-latest","macos-latest","windows-latest"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -56,16 +70,14 @@ jobs:
           if [ -f build/Debug/regservice.exe ]; then exe=build/Debug/regservice.exe; fi
           "$exe" --scenario sample --replay
 
-  format:
-    name: clang-format check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
+      # Runs in the Linux job only, even when an earlier step failed, so you
+      # see formatting problems and build problems from the same push.
       - name: Install clang-format
+        if: runner.os == 'Linux' && !cancelled()
         run: python3 -m pip install clang-format==23.1.8
 
       - name: Check formatting (legacy/ and vendor/ are skipped)
+        if: runner.os == 'Linux' && !cancelled()
         run: |
           git ls-files '*.h' '*.cpp' \
             | grep -v -e '^src/legacy/' -e '^vendor/' \
