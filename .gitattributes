@@ -1,0 +1,6 @@
+# Keep line endings the same on every OS.
+* text=auto
+*.csv text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.md text eol=lf

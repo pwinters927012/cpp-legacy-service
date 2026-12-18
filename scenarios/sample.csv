@@ -1,0 +1,18 @@
+# A sample scenario. Nothing is broken here: it walks through a normal
+# morning of registration so you can see what a scenario looks like and
+# what a healthy log looks like.
+#
+# Run it:          ./build/regservice --scenario sample
+# Replay it:       ./build/regservice --scenario sample --replay
+use.clock,fake
+use.notifier,fake
+clock.start,2027-01-11T08:00:00
+clock.step_seconds,1
+request,GET /health
+request,GET /courses?term=2027SP
+request,GET /section?id=30117
+request,POST /enroll?student=104233&section=30117&term=2027SP
+request,GET /schedule?student=104233&term=2027SP
+request,GET /waitlist?section=30142
+request,POST /enroll?student=104251&section=30117&term=2027SP
+request,POST /drop?student=104233&section=30117&term=2027SP

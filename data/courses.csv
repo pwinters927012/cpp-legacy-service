@@ -1,0 +1,41 @@
+code,title,credits,prereqs
+COMP 110,Computing Concepts,3,
+COMP 151,Programming Fundamentals,4,
+COMP 152,Data Structures and Program Design,4,COMP 151
+COMP 160,Discrete Structures,3,COMP 151
+COMP 205,Systems Programming,3,COMP 152
+COMP 218,Web Services,3,COMP 152
+COMP 230,Algorithms,3,COMP 152;COMP 160
+COMP 245,Databases,3,COMP 152
+COMP 260,Software Teams,3,COMP 205
+COMP 290,Operating Systems,3,COMP 205
+QUAN 101,Quantitative Reasoning,3,
+QUAN 120,Precalculus,4,
+QUAN 150,Calculus One,4,QUAN 120
+QUAN 151,Calculus Two,4,QUAN 150
+QUAN 210,Linear Methods,3,QUAN 150
+QUAN 225,Probability,3,QUAN 151
+STAT 105,Data and Chance,3,
+STAT 210,Applied Statistics,3,STAT 105
+STAT 240,Regression,3,STAT 210
+WRIT 100,College Writing,3,
+WRIT 102,Research Writing,3,WRIT 100
+WRIT 220,Technical Writing,3,WRIT 102
+DSGN 110,Design Thinking,3,
+DSGN 140,Visual Communication,3,
+DSGN 215,Interaction Design,3,DSGN 110
+DSGN 230,Prototyping Studio,2,DSGN 215
+ECON 101,Principles of Markets,3,
+ECON 102,Principles of Economies,3,
+ECON 210,Money and Banking,3,ECON 101
+NATS 101,Earth Systems,4,
+NATS 105,Physics of Everyday Things,4,
+NATS 110,Chemistry in Context,4,
+NATS 210,Field Methods,3,NATS 101
+HUMS 101,World Stories,3,
+HUMS 120,Ethics and Technology,3,
+HUMS 205,Philosophy of Mind,3,HUMS 120
+HLTH 100,Wellness for Life,1,
+HLTH 150,Nutrition Basics,2,
+MUSC 100,Music Listening,3,
+MUSC 110,Ensemble,1,

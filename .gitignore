@@ -66,3 +66,14 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Registration service
+build/
+logs/
+data/outbox.csv
+data/enrollments_local.csv
+
+# IDE folders
+.vscode/
+.idea/
+.vs/

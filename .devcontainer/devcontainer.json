@@ -1,0 +1,11 @@
+{
+  "name": "regservice",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y g++ cmake curl python3-pip && sudo python3 -m pip install --break-system-packages clang-format==23.1.8",
+  "forwardPorts": [8080],
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.cpptools"]
+    }
+  }
+}

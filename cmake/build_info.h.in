@@ -1,0 +1,11 @@
+// Made by CMake from cmake/build_info.h.in. Don't edit the copy in build/.
+#ifndef BUILD_INFO_H_
+#define BUILD_INFO_H_
+
+inline constexpr char kDefaultDataDir[] = "@REGSERVICE_DATA_DIR@";
+inline constexpr char kDefaultScenarioDir[] = "@REGSERVICE_SCENARIO_DIR@";
+inline constexpr char kDefaultLogDir[] = "@REGSERVICE_LOG_DIR@";
+inline constexpr char kCompilerName[] = "@CMAKE_CXX_COMPILER_ID@ @CMAKE_CXX_COMPILER_VERSION@";
+inline constexpr char kSystemName[] = "@CMAKE_SYSTEM_NAME@";
+
+#endif  // BUILD_INFO_H_

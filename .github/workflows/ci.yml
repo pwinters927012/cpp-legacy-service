@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DREGSERVICE_WARNINGS_AS_ERRORS=ON
+
+      - name: Build
+        run: cmake --build build --config Debug
+
+      - name: Test
+        run: ctest --test-dir build -C Debug --output-on-failure
+
+      - name: Doctor
+        shell: bash
+        run: |
+          exe=build/regservice
+          if [ -f build/Debug/regservice.exe ]; then exe=build/Debug/regservice.exe; fi
+          "$exe" --doctor
+
+      - name: Start the service and check /health
+        shell: bash
+        run: |
+          exe=build/regservice
+          if [ -f build/Debug/regservice.exe ]; then exe=build/Debug/regservice.exe; fi
+          "$exe" > service.out 2>&1 &
+          pid=$!
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8080/health; then break; fi
+            sleep 1
+          done
+          echo
+          curl -sf -i http://127.0.0.1:8080/health
+          status=$?
+          kill "$pid" || true
+          cat service.out
+          exit $status
+
+      - name: Replay the sample scenario
+        shell: bash
+        run: |
+          exe=build/regservice
+          if [ -f build/Debug/regservice.exe ]; then exe=build/Debug/regservice.exe; fi
+          "$exe" --scenario sample --replay
+
+  format:
+    name: clang-format check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: python3 -m pip install clang-format==23.1.8
+
+      - name: Check formatting (legacy/ and vendor/ are skipped)
+        run: |
+          git ls-files '*.h' '*.cpp' \
+            | grep -v -e '^src/legacy/' -e '^vendor/' \
+            | xargs --no-run-if-empty clang-format --dry-run --Werror
