@@ -304,6 +304,7 @@ git push -u origin fix-<ticket-name>
 | Repo (repository) | A project folder plus its whole history of commits |
 | Request id | The number on each request, in the `X-Request-Id` header and in the log. Use it to find the log lines for one request |
 | Scenario | A file in `scenarios/` that sets the clock, the data and anything else needed to make a ticket's problem show up |
+| Severity (Sev) | How urgent a ticket is, set by the team that reports it. **Sev 1**: the service is down or wrong for many people, and it needs a fix right away. **Sev 2**: something important is broken for a group of people, and it needs a fix within a day or two. **Sev 3**: a smaller problem with a workaround, fixed when there's time |
 | Tag | A fixed name for one commit, like `a3`. Tags don't move, so `git checkout a3` always shows the code for Assignment 3 |
 | Test | Code in `tests/` that checks one rule of the service and passes or fails |
 | Ticket | A problem report from another office, in `incidents/`. Each one is a piece of work for you |
