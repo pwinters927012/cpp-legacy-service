@@ -1,0 +1,23 @@
+# Wednesday morning of add/drop week, starting at 7:00 AM. The requests
+# below are the ones that came in, in the order they arrived.
+#
+# Run it:          ./build/regservice --scenario registration-down
+# Replay it:       ./build/regservice --scenario registration-down --replay
+use.clock,fake
+use.notifier,fake
+clock.start,2027-01-20T07:00:00
+clock.step_seconds,1
+request,GET /health
+request,GET /courses?term=2027-SP
+request,GET /schedule?student=104233&term=2027-SP
+request,POST /enroll?student=104233&section=30117&term=2027-SP
+request,GET /courses?term=2027SP
+request,POST /enroll?student=100123&section=30188&term=2027SP
+request,POST /enroll?student=104251&section=30150&term=2027SP
+request,POST /enroll?student=100152&section=30144&term=2027-SP
+request,GET /schedule?student=100123&term=2027SP
+request,POST /drop?student=104233&section=30152&term=2027-SP
+request,POST /enroll?student=104233&section=30117&term=2027-SP
+request,POST /enroll?student=100167&section=30165&term=2027SP
+request,GET /section?id=30117
+request,GET /schedule?student=104233&term=2027SP

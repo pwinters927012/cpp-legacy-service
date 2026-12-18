@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 # The version lives here and nowhere else. /health, --version and the log read it.
-project(regservice VERSION 1.0.0 LANGUAGES CXX)
+project(regservice VERSION 1.0.1 LANGUAGES CXX)
 
 include(cmake/CompilerCheck.cmake)
 include(cmake/Warnings.cmake)

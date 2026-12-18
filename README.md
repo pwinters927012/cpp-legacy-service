@@ -247,7 +247,7 @@ curl http://127.0.0.1:8080/health
 You should see:
 
 ```
-{"status":"ok","version":"1.0.0"}
+{"status":"ok","version":"1.0.1"}
 ```
 
 List the courses and sections for a term:
@@ -374,7 +374,7 @@ Then open `logs/regservice.log` and read what happened. Copy it first if you wan
 
 ## Code style
 
-We follow the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html). [reference/style_guide.md](reference/style_guide.md) sums up the parts you'll use most, and [reference/toc.md](reference/toc.md) lists the C++ you can use each week.
+We follow the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html). [reference/style_guide.md](reference/style_guide.md) sums up the parts you'll use most, and [reference/toc.md](reference/toc.md) lists the C++ you can use in each release.
 
 `clang-format` fixes spacing and braces for you, using the `.clang-format` file in this repo. Different versions of clang-format format code a little differently, so everyone uses the same one as CI: version 23.1.8. We install it with `pipx`, which keeps it in its own folder and puts it on your PATH.
 

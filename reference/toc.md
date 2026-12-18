@@ -1,6 +1,6 @@
 # What you've covered, by release
 
-We tag each release of the service by week (`week1`, `week2`, ...). New code in `src/core/` and the handler bodies in `src/api/` only use C++ from the chapters you've covered by that week. When you fix a ticket, stick to the same chapters. If a fix seems to need something from a later chapter, ask before you use it.
+We tag each release of the service by assignment (`a1`, `a2`, ...). New code in `src/core/` and the handler bodies in `src/api/` only use C++ from the chapters you've covered by that assignment. When you fix a ticket, stick to the same chapters. If a fix seems to need something from a later chapter, ask before you use it.
 
 Infrastructure code (`src/interfaces/`, `src/fakes/`, `src/scenario/`, `src/main.cpp`, the server wiring and `tests/test_runner.h`) can use anything from the whole course. You don't need to understand all of it.
 
@@ -8,13 +8,14 @@ Infrastructure code (`src/interfaces/`, `src/fakes/`, `src/scenario/`, `src/main
 
 | Tag | Release | What you can use |
 |---|---|---|
-| week1 | 1.0 | CS140 review (classes, `.h` and `.cpp` files, `Class::` definitions, const member functions, operator overloading, constructor initializer lists) and Chapter 1 Streams |
+| a1 | 1.0.0 | CS140 review (classes, `.h` and `.cpp` files, `Class::` definitions, const member functions, operator overloading, constructor initializer lists) and Chapter 1 Streams |
+| a2 | 1.0.1 | Same as a1. The service code didn't change |
 
 We add a row here with each new release.
 
-In week 1 you get the service running on your computer and write the first parts of a design doc. You won't change any code yet, but the table above tells you what the code you're reading uses.
+In Assignment 1 you get the service running on your computer and write the first parts of a design doc. In Assignment 2 you look into a ticket from another team. You don't change any code in either one, but the table above tells you what the code you're reading uses.
 
-## What that means in code for week 1
+## What that means in code for a1 and a2
 
 You can use:
 

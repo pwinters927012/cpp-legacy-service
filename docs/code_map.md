@@ -28,7 +28,7 @@ You don't need to understand every file to fix one problem. Most tickets touch o
 | `incidents/` | Ticket text | No |
 | `logs/` | Created when the service runs. Not in git | No |
 | `vendor/` | `httplib.h`, the HTTP library we use. Never edited | No |
-| `reference/` | The style guide and what C++ you've covered by each week | No |
+| `reference/` | The style guide and what C++ you've covered by each release | No |
 | `docs/` | This file and the troubleshooting table | No |
 
 ## How a request flows

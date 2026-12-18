@@ -2,6 +2,12 @@
 
 We tag each release by assignment: `a1`, `a2` and so on. Check out a tag to see the service as it was for that assignment, for example `git checkout a1`.
 
+## 1.0.1 (a2)
+
+- New ticket: [Registration is down for Advising App users](incidents/registration-down.md), with its scenario `registration-down`
+- `reference/toc.md` now lists releases by assignment tag
+- The version is now 1.0.1. The service code is the same as 1.0.0
+
 ## 1.0.0 (a1)
 
 First release of the registration service.
