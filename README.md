@@ -15,7 +15,7 @@ This is the course registration service for a made-up college. Students use it t
 - [Submit your work](#submit-your-work)
 - [When you're stuck](#when-youre-stuck)
 
-Also see [docs/code_map.md](docs/code_map.md) for a tour of the folders and [docs/troubleshooting.md](docs/troubleshooting.md) for error messages and fixes.
+Also see [docs/workflow.md](docs/workflow.md) for how you work on a ticket from start to finish, [docs/code_map.md](docs/code_map.md) for a tour of the folders, and [docs/troubleshooting.md](docs/troubleshooting.md) for error messages and fixes.
 
 ## Set up your computer
 
@@ -418,7 +418,7 @@ Then build again with `cmake --build build`.
 
 ## Submit your work
 
-Code work goes in as a pull request (PR) in your private repo, then you post the link on Blackboard. Written work, like the design doc in Assignment 1, doesn't go in the repo or the PR: upload it to Blackboard as one file.
+Code work goes in as a pull request (PR) in your private repo, then you post the link on Blackboard. [docs/workflow.md](docs/workflow.md) walks through the whole process, including how to test by hand and what CI checks. Written work, like the design doc in Assignment 1, doesn't go in the repo or the PR: upload it to Blackboard as one file.
 
 To turn in code:
 
