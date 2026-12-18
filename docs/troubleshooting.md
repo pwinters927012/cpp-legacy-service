@@ -44,6 +44,7 @@ Find the error text you see in the left column. If your error isn't here, see "W
 | You see | What it means | Fix |
 |---|---|---|
 | `Failed to connect to 127.0.0.1 port 8080` or `Connection refused` | The service isn't running, or it's on another port | Start the service in another terminal and leave it running. Check the port it printed when it started |
+| curl hangs, times out, or gets an error page or a message about a proxy, even though the service is running | Your computer sends web traffic through a proxy or VPN, often on a work or school laptop, and curl sends your request there instead of to the service | Add `--noproxy "*"` after `curl`, like `curl --noproxy "*" -i http://127.0.0.1:8080/health` |
 | `Invoke-WebRequest : A parameter cannot be found` (PowerShell) | PowerShell's `curl` isn't the real curl | Type `curl.exe` instead of `curl` |
 | Only part of your request seems to arrive, or you get `BAD_TERM` for a term that looks right | The shell cut the URL at the `&` | Put the whole URL in double quotes |
 | `{"error":"BAD_TERM",...}` | The term isn't in the right format | Terms look like `2027SP`: the year, then `SP`, `SU` or `FA` |
