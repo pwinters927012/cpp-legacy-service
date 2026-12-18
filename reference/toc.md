@@ -13,7 +13,7 @@ Infrastructure code (`src/interfaces/`, `src/fakes/`, `src/scenario/`, `src/main
 
 We add a row here with each new release.
 
-In Assignment 1 you get the service running on your computer and write the first parts of a design doc. In Assignment 2 you look into a ticket from another team. You don't change any code in either one, but the table above tells you what the code you're reading uses.
+In Assignment 1 you get the service running on your computer and write down how it works. In Assignment 2 you look into a ticket from another team. You don't change any code in either one, but the table above tells you what the code you're reading uses.
 
 ## What that means in code for a1 and a2
 

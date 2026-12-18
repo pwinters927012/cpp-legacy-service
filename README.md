@@ -436,7 +436,7 @@ Then build again with `cmake --build build`.
 
 ## Submit your work
 
-Code work goes in as a pull request (PR) in your private repo, then you post the link on Blackboard. [docs/workflow.md](docs/workflow.md) walks through the whole process, including how to test by hand and what CI checks. Written work, like the design doc in Assignment 1, doesn't go in the repo or the PR: upload it to Blackboard as one file.
+Code work goes in as a pull request (PR) in your private repo, then you post the link on Blackboard. [docs/workflow.md](docs/workflow.md) walks through the whole process, including how to test by hand and what CI checks. Written work, like your write-up in Assignment 1, doesn't go in the repo or the PR: upload it to Blackboard as one file.
 
 To turn in code:
 
