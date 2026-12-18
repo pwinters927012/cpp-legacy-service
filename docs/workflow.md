@@ -24,7 +24,7 @@ You have two copies of the repo on GitHub, plus one on your computer:
 
 Each ticket gets its own branch. Your `main` branch stays a clean copy of the latest release, so you always have a working version to start the next ticket from.
 
-The course repo's `main` works the same way. We build each week's release on its own branch, out of sight, and move it to `main` only when it's ready. So the course repo's `main` only changes on release day.
+The course repo's `main` works the same way. We build each week's release on its own branch, like `release/week2`, and move it to `main` only when it's ready. So the course repo's `main` only changes on release day. You'll see those `release/` branches on GitHub, but leave them alone: they're unfinished, and their code can change or break. Always get releases from `upstream/main`.
 
 ## 1. Get the latest release
 
