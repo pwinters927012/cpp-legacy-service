@@ -6,6 +6,7 @@ This is the course registration service for a made-up college. Students use it t
 
 - [Set up your computer](#set-up-your-computer)
 - [Get the code and build it](#get-the-code-and-build-it)
+- [Open the code in an editor](#open-the-code-in-an-editor)
 - [Run the service](#run-the-service)
 - [Try each endpoint](#try-each-endpoint)
 - [Run the tests](#run-the-tests)
@@ -184,6 +185,23 @@ Windows:
 ```
 
 Each line starts with `[OK]` or `[FIX]`. A `[FIX]` line tells you what to fix. When everything is set up, the last line says `All checks passed.`
+
+## Open the code in an editor
+
+You can use any editor or IDE you like. In class we use [Visual Studio Code](https://code.visualstudio.com/) (VS Code), so that's what our examples use. It's free and works the same on macOS, Windows and Linux.
+
+1. Download VS Code from [code.visualstudio.com](https://code.visualstudio.com/) and install it. On Windows, leave **Add to PATH** checked in the installer.
+2. Open VS Code, click the **Extensions** icon on the left side (four small squares), search for **C/C++** from Microsoft, and click **Install**. It lets you jump to where a function is defined and find everywhere it's used.
+3. Open the repo folder:
+   - macOS, Linux and Windows with Build Tools: choose **File**, then **Open Folder**, and pick your `cpp-legacy-service` folder.
+   - Windows with WSL: install the **WSL** extension from Microsoft too. Then, in your Ubuntu window, `cd` into `cpp-legacy-service` and run `code .` to open the folder.
+
+Two things that help when you read code:
+
+- Right-click a function name and choose **Go to Definition** to jump to its code.
+- Press Ctrl+Shift+F (Cmd+Shift+F on a Mac) to search every file in the repo.
+
+Keep building and running the service from the same terminal you've used so far. On Windows with Build Tools, that's Developer PowerShell. VS Code's own terminal there is a regular PowerShell window, which won't find the compiler.
 
 ## Run the service
 
