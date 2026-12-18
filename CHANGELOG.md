@@ -1,8 +1,8 @@
 # Changelog
 
-We tag each release by week. Check out a tag to see the service as it was that week, for example `git checkout week1`.
+We tag each release by assignment: `a1`, `a2` and so on. Check out a tag to see the service as it was for that assignment, for example `git checkout a1`.
 
-## 1.0.0 (week1)
+## 1.0.0 (a1)
 
 First release of the registration service.
 

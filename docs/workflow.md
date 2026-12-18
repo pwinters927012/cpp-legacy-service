@@ -18,17 +18,17 @@ You have two copies of the repo on GitHub, plus one on your computer:
 
 | Name | Where | What it's for |
 |---|---|---|
-| `upstream` | The course repo, `pwinters927012/cpp-legacy-service` | We post each week's release here, on `main`. You only pull from it |
+| `upstream` | The course repo, `pwinters927012/cpp-legacy-service` | We post each assignment's release here, on `main`. You only pull from it |
 | `origin` | Your private repo on GitHub | You push your branches here and open your pull requests here |
 | Your local copy | The folder on your computer | Where you build, run, test and change the code |
 
 Each ticket gets its own branch. Your `main` branch stays a clean copy of the latest release, so you always have a working version to start the next ticket from.
 
-The course repo's `main` works the same way. We build each week's release on its own branch, like `release/week2`, and move it to `main` only when it's ready. So the course repo's `main` only changes on release day. You'll see those `release/` branches on GitHub, but leave them alone: they're unfinished, and their code can change or break. Always get releases from `upstream/main`.
+The course repo's `main` works the same way. We build each release on a branch named for its assignment, like `release/a2` for Assignment 2, and move it to `main` only when it's ready. So the course repo's `main` only changes on release day. You'll see those `release/` branches on GitHub, but leave them alone: they're unfinished, and their code can change or break. Always get releases from `upstream/main`.
 
 ## 1. Get the latest release
 
-Do this at the start of each week, and before you start any ticket.
+Do this when we post a new release, and before you start any ticket.
 
 First, check that you don't have changes you haven't committed:
 
@@ -56,7 +56,7 @@ ctest --test-dir build
 
 You should see `100% tests passed`. If something fails here, before you've changed anything, tell us (see [When you're stuck](../README.md#when-youre-stuck)).
 
-Read `CHANGELOG.md` to see what's new this week.
+Read `CHANGELOG.md` to see what's new in this release.
 
 ## 2. Make a branch for the ticket
 
@@ -298,13 +298,13 @@ git push -u origin fix-<ticket-name>
 | `origin` | The name for your private repo on GitHub. You push here |
 | Pull request (PR) | A request on GitHub to merge your branch into `main`. It shows your changes and the CI results, and it's what you turn in |
 | Push | Sending your commits from your computer to GitHub. `git push` sends them to `origin` |
-| Release | The new version of the service we post each week on the course repo's `main`, tagged `week1`, `week2` and so on |
+| Release | The new version of the service we post for each assignment on the course repo's `main`, tagged `a1`, `a2` and so on |
 | Remote | A copy of the repo somewhere else, like GitHub. You have two: `origin` and `upstream` |
 | Replay | Running a scenario with `--replay`: the service sends the scenario's own requests, writes the log, and stops |
 | Repo (repository) | A project folder plus its whole history of commits |
 | Request id | The number on each request, in the `X-Request-Id` header and in the log. Use it to find the log lines for one request |
 | Scenario | A file in `scenarios/` that sets the clock, the data and anything else needed to make a ticket's problem show up |
-| Tag | A fixed name for one commit, like `week3`. Tags don't move, so `git checkout week3` always shows that week's code |
+| Tag | A fixed name for one commit, like `a3`. Tags don't move, so `git checkout a3` always shows the code for Assignment 3 |
 | Test | Code in `tests/` that checks one rule of the service and passes or fails |
 | Ticket | A problem report from another office, in `incidents/`. Each one is a piece of work for you |
 | `upstream` | The name for the course repo. You pull each new release from here and never push to it |
