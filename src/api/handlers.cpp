@@ -14,6 +14,9 @@
 #include "legacy_bridge/legacy_bridge.h"
 #include "version.h"
 
+// Turns the credits parameter into a number.
+int ParseCredits(const std::string& text) { return std::stoi(text); }
+
 void HandleHealth(RegistrationService& /*service*/,
                   const ApiRequest& /*request*/, ApiResponse& response) {
   std::ostringstream body;
@@ -36,6 +39,14 @@ void HandleCourses(RegistrationService& service, const ApiRequest& request,
     return;
   }
 
+  // The credits filter is optional. Without it, every course is listed.
+  std::string credits_text = request.Param("credits");
+  bool filter_credits = !credits_text.empty();
+  int credits = 0;
+  if (filter_credits) {
+    credits = ParseCredits(credits_text);
+  }
+
   // List each course once, with its sections for the term under it.
   const Catalog& catalog = service.catalog();
   std::ostringstream body;
@@ -43,6 +54,9 @@ void HandleCourses(RegistrationService& service, const ApiRequest& request,
   bool first_course = true;
   for (int c = 0; c < catalog.CourseCount(); ++c) {
     const Course& course = catalog.CourseAt(c);
+    if (filter_credits && course.credits() != credits) {
+      continue;
+    }
     std::ostringstream sections;
     bool first_section = true;
     for (size_t s = 0; s < section_indexes.size(); ++s) {

@@ -2,6 +2,12 @@
 
 We tag each release by assignment: `a1`, `a2` and so on. Check out a tag to see the service as it was for that assignment, for example `git checkout a1`.
 
+## 1.1.0 (a3)
+
+- `GET /courses` takes an optional `credits` filter, like `/courses?term=2027SP&credits=4`. Leave it out to see every course for the term
+- New ticket: [Course finder breaks when students type in the credits box](incidents/course-finder.md), with its scenario `course-finder`
+- `reference/toc.md` adds Chapter 2 Exceptions to what you can use
+
 ## 1.0.1 (a2)
 
 - New ticket: [Registration is down for Advising App users](incidents/registration-down.md), with its scenario `registration-down`

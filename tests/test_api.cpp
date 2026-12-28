@@ -49,6 +49,17 @@ TEST(CoursesListsSectionsForTheTerm) {
   CHECK(!HasText(response.body, "\"id\":\"20007\""));
 }
 
+TEST(CoursesCanFilterByCredits) {
+  TestWorld world;
+  RegistrationService service = world.MakeService();
+  Server server(service, world.logger, RouteTable());
+  ApiResponse response =
+      server.HandleLine("GET /courses?term=2027SP&credits=4");
+  CHECK_EQ(response.status, 200);
+  CHECK(HasText(response.body, "\"code\":\"COMP 152\""));
+  CHECK(!HasText(response.body, "\"code\":\"COMP 151\""));
+}
+
 TEST(CoursesBadTermIs400) {
   TestWorld world;
   RegistrationService service = world.MakeService();

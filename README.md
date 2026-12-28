@@ -247,7 +247,7 @@ curl http://127.0.0.1:8080/health
 You should see:
 
 ```
-{"status":"ok","version":"1.0.1"}
+{"status":"ok","version":"1.1.0"}
 ```
 
 List the courses and sections for a term:
@@ -263,6 +263,12 @@ curl "http://127.0.0.1:8080/courses?term=2027SP" | python3 -m json.tool
 ```
 
 On Windows with Build Tools, use `curl.exe` and `py -m json.tool`.
+
+Add `credits` to see only the courses worth that many credits:
+
+```
+curl "http://127.0.0.1:8080/courses?term=2027SP&credits=4"
+```
 
 Look up one section, with seats left and waitlist length:
 

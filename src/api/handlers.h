@@ -11,7 +11,7 @@
 void HandleHealth(RegistrationService& service, const ApiRequest& request,
                   ApiResponse& response);
 
-// GET /courses?term=2027SP
+// GET /courses?term=2027SP, with an optional credits=4
 void HandleCourses(RegistrationService& service, const ApiRequest& request,
                    ApiResponse& response);
 

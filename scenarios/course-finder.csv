@@ -1,0 +1,17 @@
+# Wednesday afternoon at the campus kiosks, starting at 1:00 PM. The
+# requests below are the ones that came in, in the order they arrived.
+#
+# Run it:          ./build/regservice --scenario course-finder
+# Replay it:       ./build/regservice --scenario course-finder --replay
+use.clock,fake
+use.notifier,fake
+clock.start,2027-02-03T13:00:00
+clock.step_seconds,1
+request,GET /courses?term=2027SP&credits=4
+request,GET /courses?term=2027SP&credits=four
+request,GET /courses?term=2027SP&credits=3
+request,GET /courses?term=2027SP&credits=4cr
+request,GET /courses?term=2027SP&credits=3.5
+request,GET /courses?term=2027SP
+request,GET /courses?term=2027SP&credits=99999999999
+request,GET /courses?term=2027SP&credits=1
